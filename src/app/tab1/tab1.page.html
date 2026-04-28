@@ -1,8 +1,10 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
+    <div class="text-center">
     <ion-title>
-      Tab 1
+      FilmLog
     </ion-title>
+    </div>
   </ion-toolbar>
 </ion-header>
 
@@ -12,6 +14,18 @@
       <ion-title size="large">Tab 1</ion-title>
     </ion-toolbar>
   </ion-header>
+
+  
+  <ion-searchbar class="rounded-full" (ionInput)="onSearch($event)" placeholder="Search movies..."></ion-searchbar>
+
+  <ng-container *ngIf="movies$ | async as movies">
+    <ion-card *ngFor="let m of movies">
+      <ion-card-header>
+        <ion-card-title>{{ m.title }}</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>{{ m.overview }}</ion-card-content>
+    </ion-card>
+  </ng-container>
 
   <app-explore-container name="Tab 1 page"></app-explore-container>
 </ion-content>
