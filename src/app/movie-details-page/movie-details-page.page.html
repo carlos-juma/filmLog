@@ -1,0 +1,27 @@
+<ion-header [translucent]="true">
+
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+  </ion-header>
+  <div class="h-full flex items-center justify-center">
+    <ng-container *ngIf="movie as m" >
+      <div class="relative w-full overflow-hidden">
+        <ion-button (click)="goBack()" class="back-button" fill="clear" aria-label="Go back">
+          <ion-icon name="arrow-back"></ion-icon>
+        </ion-button>
+        <img alt="{{ m.title }}" src="{{ m.poster_path }}" class="mb-4 w-full max-w-sm rounded-lg shadow-md" />
+        <div class="details-info text-center p-4 text-white">
+          <h1 class="text-3xl font-bold mb-4 ">{{ m.title }}</h1>
+          <p class="mb-2">{{ m.actors }}</p>
+        </div>
+        <div class="details-actions p-4 flex flex-row justify-center">
+          <ion-button fill="outline" class="m-2" color="primary" (click)="addToWatchlist()">Add to Wish List</ion-button>
+          <ion-button fill="outline" class="m-2" color="success" (click)="addToWatched()">Mark as Watched</ion-button>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+
+</ion-content>

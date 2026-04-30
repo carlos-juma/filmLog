@@ -11,21 +11,25 @@
 <ion-content [fullscreen]="true">
   <ion-header collapse="condense">
     <ion-toolbar>
-      <ion-title size="large">Tab 1</ion-title>
+      <ion-title size="large">FILMLOG</ion-title>
     </ion-toolbar>
   </ion-header>
 
   
   <ion-searchbar class="rounded-full" (ionInput)="onSearch($event)" placeholder="Search movies..."></ion-searchbar>
 
-  <ng-container *ngIf="movies$ | async as movies">
-    <ion-card *ngFor="let m of movies">
+ @if (movies$ | async; as movies) {
+  @for (m of movies; track m.id) {
+    <ion-card button (click)="openDetails(m)">
+      <ion-thumbnail>
+        <img alt="{{ m.title }}" src="{{ m.poster_path }}" />
+      </ion-thumbnail>
       <ion-card-header>
         <ion-card-title>{{ m.title }}</ion-card-title>
       </ion-card-header>
-      <ion-card-content>{{ m.overview }}</ion-card-content>
+      <ion-card-content>{{ m.actors }}</ion-card-content>
     </ion-card>
-  </ng-container>
+  }
+}
 
-  <app-explore-container name="Tab 1 page"></app-explore-container>
 </ion-content>

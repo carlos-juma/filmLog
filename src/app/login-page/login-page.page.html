@@ -16,7 +16,11 @@
     </ion-card-header>
 
     <ion-card-content>
-      Please log in to continue.
+      <div *ngIf="showError" class="error-message" style="color: red; margin-bottom: 15px;">
+        <p>{{ errorMessage }}</p>
+      </div>
+
+      <p>Please log in to continue.</p>
       <div>
         <ion-item>
           <ion-label position="floating">Username</ion-label>
@@ -29,6 +33,11 @@
         </ion-item>
 
         <ion-button expand="block" class="mt-4" (click)="login()">Log In</ion-button>
+        
+        <div style="margin-top: 20px;">
+          <p>Don't have an account?</p>
+          <ion-button expand="block" fill="outline" (click)="goToSignup()">Sign Up</ion-button>
+        </div>
       </div>
     </ion-card-content>
     </div>

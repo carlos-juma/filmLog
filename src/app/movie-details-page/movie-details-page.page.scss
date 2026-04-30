@@ -1,0 +1,77 @@
+ion-content {
+	color: #e2e8f0;
+}
+
+ion-card,
+.details-card {
+	background: #111827;
+	border-radius: 16px;
+	box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.details-wrap {
+	max-width: 460px;
+	margin: 0 auto;
+	padding: 16px;
+}
+
+.details-poster {
+	width: min(70vw, 280px);
+	height: auto;
+	border-radius: 14px;
+	box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+	display: block;
+	margin: 0 auto 16px;
+}
+
+.details-title {
+	font-size: 1.5rem;
+	font-weight: 700;
+	text-align: center;
+	margin: 8px 0 12px;
+}
+
+.details-meta {
+	color: #cbd5f5;
+	font-size: 0.95rem;
+	line-height: 1.4;
+}
+
+.back-button {
+	position: absolute;
+	top: 12px;
+	left: 12px;
+	z-index: 3;
+	width: 40px;
+	height: 40px;
+	--padding-start: 0;
+	--padding-end: 0;
+	--border-radius: 999px;
+	--background: rgba(0, 0, 0, 0.55);
+	--background-hover: rgba(0, 0, 0, 0.65);
+	--background-activated: rgba(0, 0, 0, 0.7);
+	--color: #ffffff;
+	--box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+}
+
+.back-button ion-icon {
+	font-size: 20px;
+}
+
+.details-info {
+	margin: -8px auto 0;
+	max-width: 420px;
+	background: rgba(0, 0, 0, 0.7);
+	border-radius: 16px;
+	box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+.details-actions {
+	gap: 8px;
+	flex-wrap: nowrap;
+	justify-content: center;
+}
+
+.details-actions ion-button {
+	flex: 0 0 auto;
+}
